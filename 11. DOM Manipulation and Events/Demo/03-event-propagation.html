@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Propagation</title>
+</head>
+<body>
+    
+    <form id="search" action="test.html">
+        <input type="text" name="search">
+        <button type="submit">Search</button>
+    </form>
+
+    <script>
+        const searchFormEl = document.querySelector('#search');
+
+        searchFormEl.addEventListener('submit', (e) => {
+            event.preventDefault();
+            console.log('form event submit');
+        });
+
+        searchFormEl.addEventListener('click', (event) => {
+            event.stopPropagation();
+            console.log( event.currentTarget );
+        });
+    </script>
+
+</body>
+</html>

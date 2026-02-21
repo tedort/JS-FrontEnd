@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation</title>
+</head>
+<body>
+    
+    <div id="container">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras scelerisque finibus sapien, non lobortis ipsum sollicitudin eu. Phasellus tempus pretium enim quis lobortis.</p>
+    </div>
+
+    <script>
+
+        const container = document.querySelector('#container');
+
+        // Get existing HTML Element - paragraph
+        const htmlParagraph = document.querySelector('#container p');
+
+        console.log(htmlParagraph);
+
+        // Create HTML Element
+        const pChild = document.createElement('p');
+        pChild.textContent = 'I was attached to the DOM with appendChild!';
+        
+        container.appendChild(pChild);
+        
+        // Attach newly created HTML Element to the DOM
+        
+        const p1 = document.createElement('p');
+        const p2 = document.createElement('p');
+
+        p1.textContent = 'I was attached to the DOM with append!';
+        p2.textContent = 'I was attached to the DOM with append!';
+
+        // Attach the Element as the last child
+        container.append( p1, p2 );
+
+        // Attach multiple elements at the start
+        // container.prepend(p1, p2);
+
+        // Clone HTML Element
+        const p3 = p2.cloneNode();
+        p3.textContent = 'I was cloned';
+
+        container.appendChild(p3);
+
+    </script>
+
+</body>
+</html>

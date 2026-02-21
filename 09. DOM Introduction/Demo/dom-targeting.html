@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Targeting</title>
+</head>
+<body>
+    
+    <h1 id="title">Title</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae leo quis metus posuere eleifend. Cras in tortor ac mauris ultricies mattis maximus eget mi. Morbi ultrices justo ut dui interdum, id accumsan ligula molestie. Praesent sollicitudin nulla pretium turpis ultricies tincidunt. Nulla metus urna, laoreet rutrum massa consequat, consectetur semper mauris. Donec venenatis lacus in sapien scelerisque condimentum. Morbi ut dui mollis, ultricies lorem sed, interdum risus. Nulla elementum tortor eget dui ullamcorper, ac interdum erat tincidunt. Fusce sit amet convallis nulla. Suspendisse blandit auctor placerat. Mauris mauris elit, tincidunt sit amet lobortis vel, porta ut quam.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae leo quis metus posuere eleifend. Cras in tortor ac mauris ultricies mattis maximus eget mi. Morbi ultrices justo ut dui interdum, id accumsan ligula molestie. Praesent sollicitudin nulla pretium turpis ultricies tincidunt. Nulla metus urna, laoreet rutrum massa consequat, consectetur semper mauris. Donec venenatis lacus in sapien scelerisque condimentum. Morbi ut dui mollis, ultricies lorem sed, interdum risus. Nulla elementum tortor eget dui ullamcorper, ac interdum erat tincidunt. Fusce sit amet convallis nulla. Suspendisse blandit auctor placerat. Mauris mauris elit, tincidunt sit amet lobortis vel, porta ut quam.</p>
+
+    <div class="panel"></div>
+
+    <script>
+        console.log('hi there!');
+
+        // Get single element by its ID
+        const title = document.getElementById('title');
+
+        // Get multiple elements by their class name
+        const allPanelElements = document.getElementsByClassName('panel');
+        
+        // Get multiple elements by their tag name
+        const allParagraphElements = document.getElementsByTagName('p');
+
+        console.log(title, allPanelElements, allParagraphElements);
+
+        // Get single element by query selector - accepts CSS selector
+        const titleQuery = document.querySelector('#title');
+
+        // Get multiple elements by query selector - accepts CSS selector
+        const allParagraphsQuery = document.querySelectorAll('p');
+
+        console.log(titleQuery, allParagraphsQuery);
+
+        // textContent vs innerHTML
+        console.log(title);
+        title.textContent = 'New Title After JS <em>Execution</em>';
+        title.innerHTML = 'New Title After JS <em>Execution</em>';
+
+    </script>
+
+</body>
+</html>
